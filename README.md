@@ -53,10 +53,24 @@ An amd64 image that mirrors this repository is available on GitHub Container Reg
 docker run --rm -i \
   -e DISCORD_TOKEN=<YOUR_DISCORD_BOT_TOKEN> \
   -e DISCORD_GUILD_ID=<OPTIONAL_DEFAULT_SERVER_ID> \
+  -p 18085:8085 \
   ghcr.io/automaticgiant/discord-mcp:latest
 ```
 
 Use `docker pull ghcr.io/automaticgiant/discord-mcp:latest` to refresh to the latest published build.
+
+> [!NOTE]  
+> The container now bundles [`mcp-proxy`](https://github.com/sparfenyuk/mcp-proxy) so it can expose a Streamable HTTP endpoint while still running the Java stdio server internally. By default it listens on `0.0.0.0:8085` and serves SSE/Streamable HTTP under `/sse`. Override the listener via `MCP_PROXY_HOST` and `MCP_PROXY_PORT`.
+
+Example Codex config targeting the HTTP endpoint:
+
+```toml
+[features]
+rmcp_client = true
+
+[mcp_servers.discord]
+url = "http://localhost:18085/sse"
+```
 
 <details>
     <summary style="font-size: 1.35em; font-weight: bold;">
