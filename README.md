@@ -46,6 +46,18 @@ Enable your AI assistants to seamlessly interact with Discord. Manage channels, 
 }
 ```
 
+### ► Prebuilt GHCR Image (linux/amd64)
+An amd64 image that mirrors this repository is available on GitHub Container Registry:
+
+```bash
+docker run --rm -i \
+  -e DISCORD_TOKEN=<YOUR_DISCORD_BOT_TOKEN> \
+  -e DISCORD_GUILD_ID=<OPTIONAL_DEFAULT_SERVER_ID> \
+  ghcr.io/automaticgiant/discord-mcp:latest
+```
+
+Use `docker pull ghcr.io/automaticgiant/discord-mcp:latest` to refresh to the latest published build.
+
 <details>
     <summary style="font-size: 1.35em; font-weight: bold;">
         🔧 Manual Installation
@@ -61,6 +73,13 @@ git clone https://github.com/SaseQ/discord-mcp
 ```bash
 cd discord-mcp
 mvn clean package # The jar file will be available in the /target directory
+```
+
+To build & push a Docker image against a specific registry (default is `ghcr.io/automaticgiant/discord-mcp:latest`) use the included `Makefile`:
+
+```bash
+make docker-build
+make docker-push IMAGE=ghcr.io/your-org/discord-mcp TAG=v0.0.1
 ```
 
 #### Configure AI client
